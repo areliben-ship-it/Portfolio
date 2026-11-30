@@ -3,7 +3,7 @@
 **Finance student · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
-(Your photo goes here.)
+
 
 ## About me
 
