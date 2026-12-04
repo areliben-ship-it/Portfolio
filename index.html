@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Areli Benitez — Finance student and aspiring Data Analyst.">
+  <title>Areli Benitez | Portfolio</title>
+  <style>
+    :root {
+      --navy: #203448;
+      --blue: #526f83;
+      --accent: #9aafbd;
+      --background: #f6f8fa;
+      --white: #ffffff;
+      --text: #344454;
+      --muted: #778795;
+      --border: #e4eaf0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 88%);
+      margin: auto;
+    }
+
+    /* Navigation */
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--white);
+      padding: 95px 0 105px;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 65px;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 2.5px;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+      margin-bottom: 18px;
+    }
+
+    .headline {
+      color: var(--blue);
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 15px;
+    }
+
+    .profile-placeholder {
+      width: 225px;
+      height: 225px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #e8eef2;
+      border: 8px solid #f4f6f8;
+      outline: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 65px;
+      font-weight: 700;
+      letter-spacing: -4px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      background: var(--navy);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 650;
+      transition: background 0.2s;
+    }
+
+    .hero-button:hover {
+      background: var(--blue);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 78px 0;
+      scroll-margin-top: 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-label {
+      color: var(--blue);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 31px;
+      letter-spacing: -0.8px;
+    }
+
+    .about-text {
+      max-width: 790px;
+      font-size: 16px;
+      color: #657585;
+      line-height: 1.9;
+    }
+
+    /* Experience */
+
+    .experience-section {
+      background: var(--white);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-left: 8px;
+      padding-left: 30px;
+    }
+
+    .experience-card {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .experience-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .experience-card::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 8px;
+      height: 12px;
+      width: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: 3px solid white;
+      outline: 1px solid var(--blue);
+    }
+
+    .experience-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .company {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .date {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .experience-card ul {
+      padding-left: 19px;
+      margin-top: 12px;
+      color: #657585;
+      font-size: 14px;
+    }
+
+    .experience-card li {
+      padding-left: 3px;
+      margin-bottom: 6px;
+    }
+
+    /* Education */
+
+    .education-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 28px 30px;
+      max-width: 750px;
+    }
+
+    .education-card h3 {
+      font-size: 19px;
+    }
+
+    .education-details {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .education-highlight {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .education-highlight span {
+      background: #edf2f5;
+      color: var(--blue);
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    /* Skills */
+
+    .skills-section {
+      background: var(--white);
+    }
+
+    .skills-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 23px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: #edf2f5;
+      color: var(--navy);
+      border: 1px solid #e0e8ed;
+      padding: 10px 19px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--white);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: block;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(32, 52, 72, 0.08);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 1.5px;
+    }
+
+    .project-card h3 {
+      margin: 15px 0 10px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 22px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Contact */
+
+    .contact-section {
+      background: var(--navy);
+      text-align: center;
+      padding: 75px 0;
+    }
+
+    .contact-section .section-label {
+      color: #b7c9d5;
+    }
+
+    .contact-section h2 {
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .contact-section p {
+      color: #c0ccd5;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .linkedin-button {
+      display: inline-block;
+      background: white;
+      color: var(--navy);
+      border-radius: 5px;
+      padding: 12px 25px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    .linkedin-button:hover {
+      background: #e5edf2;
+    }
+
+    footer {
+      background: #192c3d;
+      text-align: center;
+      padding: 18px;
+      color: #aebdc8;
+      font-size: 11px;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        padding: 17px 0;
+        gap: 12px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px 19px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 65px 0 75px;
+      }
+
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .hero-description {
+        margin: auto;
+      }
+
+      .profile-placeholder {
+        width: 160px;
+        height: 160px;
+        font-size: 48px;
+      }
+
+      h1 {
+        font-size: 43px;
+      }
+
+      .headline {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      h2 {
+        font-size: 27px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .education-card {
+        padding: 23px;
+      }
+
+      .experience-top {
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .date {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">AB.</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="eyebrow">Welcome to my portfolio</p>
+          <h1>Areli Benitez</h1>
+          <p class="headline">Finance Student | Financial Technology Minor | Aspiring Data Analyst</p>
+          <p class="hero-description">
+            Interested in research, technology, and using analytical thinking
+            to understand information and support business decisions.
+          </p>
+          <a href="#projects" class="hero-button">Explore My Work &nbsp; →</a>
+        </div>
+
+        <div class="profile-placeholder" role="img" aria-label="Photo placeholder for Areli Benitez">
+          AB
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Get to know me</p>
+          <h2>About Me</h2>
+        </div>
+        <p class="about-text">
+          I am a Finance student at the University of Delaware's Lerner College
+          of Business & Economics, pursuing a minor in Financial Technology.
+          Through my academic experience, professional roles, and consulting
+          internship in Madrid, I have developed an interest in research,
+          problem-solving, and communicating findings effectively. I am eager
+          to apply these experiences and my technical skills in a data analyst role.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">My background</p>
+          <h2>Experience</h2>
+        </div>
+
+        <div class="timeline">
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div>
+                <h3>Consultant Intern</h3>
+                <p class="company">Constellation Consulting Iberica SL. · Madrid, Spain</p>
+              </div>
+              <span class="date">June 2026 – July 2026</span>
+            </div>
+            <ul>
+              <li>Conducted in-depth research and analysis on a leading European competitor, compiling information into an organized report to support ongoing company projects.</li>
+              <li>Developed and delivered a PowerPoint presentation, effectively communicating research findings to the consulting team.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div>
+                <h3>Front End Associate</h3>
+                <p class="company">Wegmans Food Markets Inc. · Wilmington, DE</p>
+              </div>
+              <span class="date">March 2023 – Present</span>
+            </div>
+            <ul>
+              <li>Coordinate and fulfill high-volume customer orders with precision, speed, and accuracy to ensure customer satisfaction.</li>
+              <li>Apply problem-solving skills to resolve challenges and meet tight deadlines in a fast-paced environment.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div>
+                <h3>Sales Associate</h3>
+                <p class="company">Macy's Inc. · Newark, DE</p>
+              </div>
+              <span class="date">August 2021 – November 2022</span>
+            </div>
+            <ul>
+              <li>Consistently achieved sales goals by guiding customers through product options.</li>
+              <li>Delivered tailored solutions by understanding customer needs and recommending appropriate products.</li>
+              <li>Assisted with inventory management and maintained organized product displays.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div>
+                <h3>Women in Business</h3>
+                <p class="company">Professional Development & Networking</p>
+              </div>
+            </div>
+            <ul>
+              <li>Participate in professional development workshops and networking events.</li>
+              <li>Collaborate with peers to learn about leadership, career growth, and opportunities for women.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-top">
+              <div>
+                <h3>Women in Finance</h3>
+                <p class="company">Professional Development & Industry Insight</p>
+              </div>
+            </div>
+            <ul>
+              <li>Engage with finance professionals to gain mentorship and industry insight.</li>
+              <li>Expand knowledge of financial markets, investment strategies, and corporate finance through speaker events and panels.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Academic background</p>
+          <h2>Education</h2>
+        </div>
+
+        <div class="education-card">
+          <h3>University of Delaware</h3>
+          <p class="company">Lerner College of Business & Economics</p>
+          <p class="education-details">
+            Bachelor of Science in Finance<br>
+            Minor in Financial Technology
+          </p>
+          <div class="education-highlight">
+            <span>GPA: 3.5</span>
+            <span>Dean's List · Fall 2022</span>
+            <span>Dean's List · Spring 2024</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">What I bring</p>
+          <h2>Skills</h2>
+        </div>
+
+        <p class="skills-description">
+          Technical tools, software proficiency, and language skills.
+        </p>
+
+        <div class="skills-list">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Microsoft Excel</span>
+          <span class="skill-tag">Microsoft Access</span>
+          <span class="skill-tag">Microsoft PowerPoint</span>
+          <span class="skill-tag">Microsoft Word</span>
+          <span class="skill-tag">Google Suite</span>
+          <span class="skill-tag">English</span>
+          <span class="skill-tag">Spanish</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-label">Selected work</p>
+          <h2>My Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+
+          <a href="projects/project-1.html" class="project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3>My First Project</h3>
+            <p>Explore my first project and its work.</p>
+            <span class="project-link">View Project &nbsp; →</span>
+          </a>
+
+          <a href="projects/project-2.html" class="project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3>My Second Project</h3>
+            <p>Explore my second project and its work.</p>
+            <span class="project-link">View Project &nbsp; →</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <p class="section-label">Let's connect</p>
+        <h2>Contact</h2>
+        <p>Connect with me professionally on LinkedIn.</p>
+        <a
+          href="https://www.linkedin.com/in/areli-benitez1/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="linkedin-button"
+        >
+          Connect on LinkedIn &nbsp; ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Areli Benitez. All rights reserved.
+  </footer>
+
+</body>
+</html>
