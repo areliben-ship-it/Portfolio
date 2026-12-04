@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Areli Benitez — Predicting Which Customers Will Leave.">
+  <title>Predicting Customer Churn | Areli Benitez</title>
+
+  <style>
+    :root {
+      --navy: #203448;
+      --blue: #526f83;
+      --accent: #9aafbd;
+      --background: #f6f8fa;
+      --white: #ffffff;
+      --text: #344454;
+      --muted: #778795;
+      --border: #e4eaf0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 88%);
+      margin: auto;
+    }
+
+    /* Header */
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 19px;
+      font-weight: 750;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+
+    .back-link {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 650;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--navy);
+    }
+
+    /* Hero */
+
+    .hero {
+      background: var(--white);
+      padding: 85px 0 90px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 2.5px;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+      max-width: 750px;
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 16px;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 27px;
+    }
+
+    .meta-tag {
+      background: #edf2f5;
+      color: var(--blue);
+      border: 1px solid #e0e8ed;
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    /* Project content */
+
+    .project-section {
+      padding: 75px 0 90px;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-label {
+      color: var(--blue);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 2px;
+      margin-bottom: 7px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 29px;
+      letter-spacing: -0.8px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--white);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(32, 52, 72, 0.06);
+    }
+
+    .card-number {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 1.5px;
+      margin-bottom: 13px;
+    }
+
+    .project-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #657585;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    /* Tools */
+
+    .tools-section {
+      margin-top: 28px;
+      background: var(--white);
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .tools-section h3 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 18px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: #edf2f5;
+      color: var(--navy);
+      border: 1px solid #e0e8ed;
+      padding: 9px 17px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #192c3d;
+      text-align: center;
+      padding: 22px;
+      color: #aebdc8;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        min-height: 70px;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .project-section {
+        padding: 55px 0 65px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        padding: 25px;
+      }
+
+      .tools-section {
+        padding: 25px;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .logo {
+        font-size: 16px;
+      }
+
+      .back-link {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="container">
+      <a href="../index.html" class="logo">AB.</a>
+      <a href="../index.html" class="back-link">← Back to my portfolio</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Project Introduction -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Featured Project</p>
+
+        <h1>Predicting Which Customers Will Leave</h1>
+
+        <p class="hero-description">
+          Exploring customer cancellation patterns using a decision tree
+          model to identify customers who may be likely to leave SignalBay Wireless.
+        </p>
+
+        <div class="project-meta">
+          <span class="meta-tag">Customer Analytics</span>
+          <span class="meta-tag">Predictive Modeling</span>
+          <span class="meta-tag">Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="project-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="section-label">Project Overview</p>
+          <h2>Behind the Analysis</h2>
+        </div>
+
+        <div class="cards-grid">
+
+          <!-- Business Question -->
+          <article class="project-card">
+            <p class="card-number">01 / BUSINESS QUESTION</p>
+            <h3>What Was the Goal?</h3>
+            <p>
+              Which SignalBay Wireless customers are likely to cancel?
+            </p>
+          </article>
+
+          <!-- Data -->
+          <article class="project-card">
+            <p class="card-number">02 / THE DATA</p>
+            <h3>Understanding the Data</h3>
+            <p>
+              The analysis used 2,400 practice customers and included
+              information about their contracts, monthly charges, and support calls.
+            </p>
+          </article>
+
+          <!-- What I Did -->
+          <article class="project-card">
+            <p class="card-number">03 / MY APPROACH</p>
+            <h3>What I Did</h3>
+            <p>
+              I trained a decision tree in Python to sort customers into
+              two categories: "stay" and "leave".
+            </p>
+          </article>
+
+          <!-- Findings -->
+          <article class="project-card">
+            <p class="card-number">04 / KEY FINDING</p>
+            <h3>What I Found</h3>
+            <p>
+              Customers on month-to-month contracts who call support often
+              are the most likely to leave.
+            </p>
+          </article>
+
+          <!-- Importance -->
+          <article class="project-card">
+            <p class="card-number">05 / BUSINESS IMPACT</p>
+            <h3>Why It Matters</h3>
+            <p>
+              The company can call these customers first and fix their
+              problems before they cancel.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Tools -->
+        <div class="tools-section">
+          <h3>Tools & Technologies</h3>
+          <div class="skills-list">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">pandas</span>
+            <span class="skill-tag">scikit-learn</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Areli Benitez. All rights reserved.
+  </footer>
+
+</body>
+</html>
