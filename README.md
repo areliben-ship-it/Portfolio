@@ -26,7 +26,7 @@ I am pursuing a bachelors degree in Finance with a minor in Fintech. I enjoy goi
 <!-- Mission 2: this link works once you create projects/project-1.md -->
 - [My first project](projects/project-1.md)
 - [My second project](projects/project-2.md)
-  [My clustering project](projects/Project5(1).ipynb)
+- [My clustering project](projects/Project5(1).ipynb)
 ## Contact
 
 - LinkedIn: www.linkedin.com/in/areli-benitez1
